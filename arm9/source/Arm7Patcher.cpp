@@ -14,6 +14,7 @@
 #include "patches/arm7/sdk5/CardiDoTaskFromArm9Patch.h"
 #include "patches/arm7/OsGetInitArenaLoPatch.h"
 #include "patches/arm7/DisableArm7WramClearPatch.h"
+#include "patches/arm7/DisableCardIrqSleepPatch.h"
 #include "patches/arm7/sdk5/Sdk5DsiSdCardRedirectPatch.h"
 #include "patches/arm7/PokemonDownloaderArm7Patch.h"
 #include "patches/arm7/cheats/CheatEnginePatch.h"
@@ -111,6 +112,11 @@ void* Arm7Patcher::ApplyPatches(const LoaderPlatform* loaderPlatform, u32 cheats
         if (romHeader->unitCode == 0) // seems only present on NITRO, not on HYBRID or LIMITED
         {
             patchCollection.AddPatch(new DisableArm7WramClearPatch());
+        }
+
+        if (loaderPlatform->GetPlatformType() == LoaderPlatformType::Slot2)
+        {
+            patchCollection.AddPatch(new DisableCardIrqSleepPatch());
         }
 
         if (sdkVersion.IsTwlSdk())
